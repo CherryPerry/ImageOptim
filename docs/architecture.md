@@ -29,7 +29,7 @@ ImageOptim/
 └── docs/                    # Developer documentation (this file)
 ```
 
-Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle fork, zopfli, etc.).
+Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle, zopfli fork, etc.).
 
 ## Xcode targets (entry points)
 
