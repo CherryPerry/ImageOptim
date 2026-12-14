@@ -17,3 +17,5 @@ When changing signing, entitlements, or `release.xcconfig`:
 - Prefer simple local fixes (e.g. settings in `imageoptim/release.xcconfig`) over packaging aimed at external users.
 
 Open the project via **`imageoptim/ImageOptim.xcodeproj`**, scheme **ImageOptim**.
+
+**PNGOUT** is a proprietary prebuilt (`imageoptim/pngout`, via `make pngout` / the `downloads` target). It is not in git.

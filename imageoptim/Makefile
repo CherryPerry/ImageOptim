@@ -8,14 +8,29 @@ all: $(SUBMODULES) pngout helpindexes
 $(SUBMODULES): ../.gitmodules
 	../scripts/fetch-submodule $(shell dirname $@) && touch $@
 
+PNGOUT_ZIP = pngout-20230322-mac.zip
+PNGOUT_URL = https://jonof.id.au/files/kenutils/$(PNGOUT_ZIP)
+
+# Proprietary binary; not redistributable in git.
 pngout:
-	curl -LO https://www.jonof.id.au/files/kenutils/pngout-20230322-mac.zip
-	unzip -p pngout-20230322-mac.zip pngout-20230322-mac/pngout > pngout
-	chmod a+rx pngout
-	codesign -s "Developer ID" ./pngout --force
+	@if [ -s pngout ] && [ -x pngout ]; then \
+		exit 0; \
+	fi
+	@rm -f pngout $(PNGOUT_ZIP)
+	@if command -v wget >/dev/null; then \
+		wget -q -O $(PNGOUT_ZIP) $(PNGOUT_URL); \
+	else \
+		curl -Lf -o $(PNGOUT_ZIP) $(PNGOUT_URL); \
+	fi
+	@unzip -p $(PNGOUT_ZIP) pngout-20230322-mac/pngout > pngout.tmp
+	@rm -f $(PNGOUT_ZIP)
+	@test -s pngout.tmp
+	@mv pngout.tmp pngout
+	@chmod a+rx pngout
+	@codesign -s - --force ./pngout
 
 clean:
-	-rm -rf pngout pngout-20230322-mac.zip
+	-rm -rf pngout pngout.tmp pngout-20230322-mac.zip
 
 install:
 
