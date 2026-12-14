@@ -8,8 +8,6 @@
 #import "CommandWorker.h"
 
 @interface AdvCompWorker : CommandWorker {
-    NSInteger level;
-
     NSInteger fileSizeOptimized;
 }
 

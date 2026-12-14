@@ -29,6 +29,13 @@ advpng/HISTORY
 advpng/INSTALL
 advpng/install-sh
 advpng/lib
+advpng/libdeflate
+advpng/zopfli
+advpng/autover.sh
+advpng/makedist.sh
+advpng/configure.dos
+advpng/configure.windows-x64
+advpng/configure.windows-x86
 advpng/Makefile.am
 advpng/missing
 advpng/mngex.h
