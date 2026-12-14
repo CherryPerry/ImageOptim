@@ -398,6 +398,7 @@
 					"$(SRCROOT)/guetzli",
 					"$(SRCROOT)/guetzli/third_party/butteraugli",
 					"$(SRCROOT)/../libpng",
+					"$(SRCROOT)/../zlib",
 				);
 			};
 			name = Debug;
@@ -418,6 +419,7 @@
 					"$(SRCROOT)/guetzli",
 					"$(SRCROOT)/guetzli/third_party/butteraugli",
 					"$(SRCROOT)/../libpng",
+					"$(SRCROOT)/../zlib",
 				);
 			};
 			name = Release;

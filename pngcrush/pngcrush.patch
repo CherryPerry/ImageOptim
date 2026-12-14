@@ -11,14 +11,16 @@ index d0c387e..4f8e107 100644
  #define PNGCRUSH_TIMER_UINT_API extern unsigned int PNGAPI
  #define PNGCRUSH_TIMER_VOID_API extern void PNGAPI
  #else
-@@ -2295,7 +2295,6 @@ static int overwrite = 0; /* 1: overwrite the input file instead of
-                                 creating a new output file */
- static int nofilecheck = 0;
- static int no_limits = 0;
--static int new_mng = 0;
- static png_bytep row_buf;
- #ifdef PNGCRUSH_MULTIPLE_ROWS
- static png_bytepp row_pointers;
+@@ -1779,7 +1779,7 @@
+ #ifdef PNGCRUSH_H
+    /* Use the bundled zlib */
+ #  include "zlib.h"
+ #else
+-   /* Use the system zlib */
+-#  include <zlib.h>
++   /* ImageOptim links the OptiPNG zlib built into libpng. */
++#  include "zlib.h"
+ #endif
 @@ -2845,7 +2844,6 @@ void pngcrush_pause(void)
          char keystroke;
          fprintf(STDERR, "Press [ENTER] key to continue.\n");

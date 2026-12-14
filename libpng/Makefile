@@ -1,19 +1,24 @@
-VERSION=0.6.5
+VERSION=7.9.1
 OPTIPNG_FILENAME=optipng-$(VERSION).tar.gz
 
 build: all
 
-all: png.h
+all: png.h pnglibconf.h
 
-png.h: /tmp/$(OPTIPNG_FILENAME)
-	tar xzf /tmp/$(OPTIPNG_FILENAME) --strip-components=3 --exclude=Makefile optipng-$(VERSION)/lib/libpng
-	sed -i.bak 's/defined(TARGET_OS_MAC)/0/' pngconf.h && rm pngconf.h.bak
+png.h: $(OPTIPNG_FILENAME)
+	tar xzf $(OPTIPNG_FILENAME) --strip-components=3 --exclude=Makefile optipng-$(VERSION)/third_party/libpng
 
-/tmp/$(OPTIPNG_FILENAME):
-	curl -L http://downloads.sourceforge.net/project/optipng/OptiPNG/optipng-$(VERSION)/$(OPTIPNG_FILENAME) -o /tmp/$(OPTIPNG_FILENAME)
+# OptiPNG's own pnglibconf strips setjmp, text, gamma, and most transforms.
+# pngcrush and guetzli call that API, so use libpng's full prebuilt config
+# from the same tarball. NEON/SSE still turn on from the compiler target.
+pnglibconf.h: $(OPTIPNG_FILENAME)
+	tar xzf $(OPTIPNG_FILENAME) -O optipng-$(VERSION)/third_party/libpng/scripts/pnglibconf.h.prebuilt > pnglibconf.h
+
+$(OPTIPNG_FILENAME):
+	curl -L https://downloads.sourceforge.net/project/optipng/OptiPNG/optipng-$(VERSION)/$(OPTIPNG_FILENAME) -o $(OPTIPNG_FILENAME)
 
 clean:
-	test \! -e png.h || rm *.c png.h
+	rm -f $(OPTIPNG_FILENAME) pnglibconf.h
 
 install:
 
