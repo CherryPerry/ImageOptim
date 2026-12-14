@@ -25,12 +25,11 @@ ImageOptim/
 ├── advpng, gifsicle, guetzli, jpegoptim, jpegtran,
 │   libjpeg, libpng, oxipng, pngcrush, pngquant,
 │   svgo, svgcleaner, zopfli-png, zlib    # Vendored tools + Xcode/Make (or Rust/Node) builds
-├── Sparkle/                 # Auto-update (git submodule)
 ├── scripts/                 # e.g. fetch-submodule
 └── docs/                    # Developer documentation (this file)
 ```
 
-Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (Sparkle, pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle fork, zopfli, etc.).
+Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle fork, zopfli, etc.).
 
 ## Xcode targets (entry points)
 
@@ -179,7 +178,6 @@ Preference keys are string literals throughout `Job.m` and worker `init` methods
 - **Rust:** Required for OxiPNG, svgcleaner (see README: install via **rustup**, not Homebrew).
 - **SVGO:** Built with Node/webpack under `svgo/`; runtime still needs a system `node` for `SvgoWorker`.
 
-Sparkle update signing: `imageoptim/sign_update.rb`.
 
 ## Suggested reading order for agents
 

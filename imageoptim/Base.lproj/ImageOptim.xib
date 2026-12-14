@@ -333,12 +333,6 @@
                                     <action selector="makeKeyAndOrderFront:" target="526" id="531"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Check for Updates…" id="624">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="checkForUpdates:" target="623" id="625"/>
-                                </connections>
-                            </menuItem>
                             <menuItem isSeparatorItem="YES" id="362">
                                 <modifierMask key="keyEquivalentModifierMask" command="YES"/>
                             </menuItem>
@@ -801,7 +795,6 @@ CA
             </view>
         </window>
         <userDefaultsController representsSharedInstance="YES" id="562"/>
-        <customObject id="623" customClass="SUUpdater"/>
         <menu id="aEm-KO-6Fg">
             <items>
                 <menuItem title="Show in Finder" id="ddH-3k-EuT">
