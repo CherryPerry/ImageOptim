@@ -180,5 +180,7 @@
 	</array>
 	<key>OSAScriptingDefinition</key>
 	<string>ImageOptimVerbs.sdef</string>
+	<key>IOSharedPrefsSuiteName</key>
+	<string>$(AppIdentifierPrefix)net.pornel.ImageOptim</string>
 </dict>
 </plist>
