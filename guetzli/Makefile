@@ -1,9 +1,11 @@
 build: all
 
-all: guetzli/src
+SUBMODULE := guetzli
+STAMP := $(SUBMODULE)/guetzli/guetzli.cc
 
-guetzli/src: ../.gitmodules
-	../scripts/fetch-submodule guetzli && touch guetzli/src
+all: $(STAMP)
+
+$(STAMP): ../.gitmodules
+	../scripts/fetch-submodule guetzli && touch $@
 
 .PHONY: build all install clean
-
