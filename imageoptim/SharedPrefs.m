@@ -2,7 +2,12 @@
 #import "SharedPrefs.h"
 
 NSUserDefaults *IOSharedPrefs(void) {
-    return [[NSUserDefaults alloc] initWithSuiteName:@"59KZTZA4XR.net.pornel.ImageOptim"];
+    NSString *suite = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"IOSharedPrefsSuiteName"];
+    NSString *bundleId = [[NSBundle mainBundle] bundleIdentifier];
+    if (!suite.length || [suite isEqualToString:bundleId]) {
+        return [NSUserDefaults standardUserDefaults];
+    }
+    return [[NSUserDefaults alloc] initWithSuiteName:suite];
 }
 
 static void copyToDefs(const NSArray *__nonnull keys, const NSUserDefaults *__nonnull defs, NSUserDefaults *__nonnull shared) {
@@ -28,6 +33,10 @@ void IOSharedPrefsCopy(NSUserDefaults *__nonnull defs) {
     ];
 
     NSUserDefaults *shared = IOSharedPrefs();
+    if (shared == defs) {
+        // No App Group suite (typical local/ad-hoc builds): prefs already live in defs.
+        return;
+    }
 
     copyToDefs(keys, defs, shared);
 
