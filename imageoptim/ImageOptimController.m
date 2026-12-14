@@ -58,14 +58,7 @@ static const char *kIMPreviewPanelContext = "preview";
         bestToolColumn,
     ];
     for (NSTableColumn *column in monospaceFontColumns) {
-        NSFont *font = [NSFont systemFontOfSize:13];
-        if ([NSFont respondsToSelector:@selector(monospacedDigitSystemFontOfSize:weight:)]) {
-            if (@available(macOS 10.11, *)) {
-                font = [NSFont monospacedDigitSystemFontOfSize:13 weight:NSFontWeightRegular];
-            } else {
-                // Fallback on earlier versions
-            }
-        }
+        NSFont *font = [NSFont monospacedDigitSystemFontOfSize:13 weight:NSFontWeightRegular];
         [column.dataCell setFont:font];
     }
 
@@ -275,13 +268,8 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
 }
 
 - (BOOL)isDarkMode {
-#if __MAC_OS_X_VERSION_MAX_ALLOWED >= 101400
-    if (@available(macOS 10.14, *)) {
-        NSAppearanceName bestAppearance = [credits.effectiveAppearance bestMatchFromAppearancesWithNames:@[ NSAppearanceNameAqua, NSAppearanceNameDarkAqua ]];
-        return [bestAppearance isEqualToString:NSAppearanceNameDarkAqua];
-    }
-#endif
-    return false;
+    NSAppearanceName bestAppearance = [credits.effectiveAppearance bestMatchFromAppearancesWithNames:@[ NSAppearanceNameAqua, NSAppearanceNameDarkAqua ]];
+    return [bestAppearance isEqualToString:NSAppearanceNameDarkAqua];
 }
 
 - (void)adaptCreditsAppearance {

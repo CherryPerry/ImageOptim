@@ -46,9 +46,7 @@
 {
     task = [NSTask new];
 
-    if ([task respondsToSelector:@selector(setQualityOfService:)]) {
-        task.qualityOfService = NSQualityOfServiceUtility;
-    }
+    task.qualityOfService = NSQualityOfServiceUtility;
 
     IODebug("Launching %@ %@", path, [arguments componentsJoinedByString:@" "]);
 
@@ -86,11 +84,7 @@
 
 - (void)launchTask {
     @try {
-        BOOL supportsQoS = [task respondsToSelector:@selector(setQualityOfService:)];
-
-        if (supportsQoS) {
-            task.qualityOfService = self.qualityOfService;
-        }
+        task.qualityOfService = self.qualityOfService;
         [task launch];
 
         // On Apple Silicon, setpriority causes scheduler to pin to E-cores.

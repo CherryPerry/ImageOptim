@@ -38,11 +38,9 @@
         fileIOQueue.name = @"fileIOQueue";
         fileIOQueue.maxConcurrentOperationCount = fileops ? fileops : 2;
 
-        if ([cpuQueue respondsToSelector:@selector(setQualityOfService:)]) {
-            cpuQueue.qualityOfService = lowPriority ? NSQualityOfServiceUtility : NSQualityOfServiceUserInitiated;
-            fileIOQueue.qualityOfService = lowPriority ? NSQualityOfServiceUtility : NSQualityOfServiceUserInitiated;
-            dirWorkerQueue.qualityOfService = NSQualityOfServiceUserInitiated;
-        }
+        cpuQueue.qualityOfService = lowPriority ? NSQualityOfServiceUtility : NSQualityOfServiceUserInitiated;
+        fileIOQueue.qualityOfService = lowPriority ? NSQualityOfServiceUtility : NSQualityOfServiceUserInitiated;
+        dirWorkerQueue.qualityOfService = NSQualityOfServiceUserInitiated;
 
         [cpuQueue addObserver:self forKeyPath:@"operationCount" options:0 context:NULL];
         [dirWorkerQueue addObserver:self forKeyPath:@"operationCount" options:0 context:NULL];
