@@ -10,6 +10,10 @@
 		5A1663981B529A6100DF7D3C /* jpegdest.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A1663971B529A6100DF7D3C /* jpegdest.c */; };
 		5A16639A1B529A8B00DF7D3C /* misc.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A1663991B529A8B00DF7D3C /* misc.c */; };
 		5A8167B50EA11E3F00962CF2 /* src/jpegoptim.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A8167840EA11E3F00962CF2 /* src/jpegoptim.c */; };
+		5B1571012F0A000100000001 /* jpegsrc.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B1571112F0A000100000001 /* jpegsrc.c */; };
+		5B1571022F0A000100000002 /* jpegmarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B1571122F0A000100000002 /* jpegmarker.c */; };
+		5B1571032F0A000100000003 /* jpegmpf.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B1571132F0A000100000003 /* jpegmpf.c */; };
+		5B1571042F0A000100000004 /* stripai.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B1571142F0A000100000004 /* stripai.c */; };
 		5AA49DB5111CC25500137D50 /* libimageoptimjpeg.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AA49DB0111CC23000137D50 /* libimageoptimjpeg.dylib */; };
 /* End PBXBuildFile section */
 
@@ -45,6 +49,10 @@
 		5A401AF1111A75A500908C9B /* jpeg.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = jpeg.xcodeproj; path = ../libjpeg/jpeg.xcodeproj; sourceTree = "<group>"; };
 		5A81674F0EA11E3F00962CF2 /* jconfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = jconfig.h; path = ../libjpeg/jconfig.h; sourceTree = SOURCE_ROOT; };
 		5A8167840EA11E3F00962CF2 /* src/jpegoptim.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = src/jpegoptim.c; sourceTree = SOURCE_ROOT; };
+		5B1571112F0A000100000001 /* jpegsrc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jpegsrc.c; path = src/jpegsrc.c; sourceTree = "<group>"; };
+		5B1571122F0A000100000002 /* jpegmarker.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jpegmarker.c; path = src/jpegmarker.c; sourceTree = "<group>"; };
+		5B1571132F0A000100000003 /* jpegmpf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jpegmpf.c; path = src/jpegmpf.c; sourceTree = "<group>"; };
+		5B1571142F0A000100000004 /* stripai.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stripai.c; path = src/stripai.c; sourceTree = "<group>"; };
 		8DD76FB20486AB0100D96B5E /* jpegoptim */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = jpegoptim; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -85,6 +93,10 @@
 			children = (
 				5A81674F0EA11E3F00962CF2 /* jconfig.h */,
 				5A1663971B529A6100DF7D3C /* jpegdest.c */,
+				5B1571112F0A000100000001 /* jpegsrc.c */,
+				5B1571122F0A000100000002 /* jpegmarker.c */,
+				5B1571132F0A000100000003 /* jpegmpf.c */,
+				5B1571142F0A000100000004 /* stripai.c */,
 				5A1663991B529A8B00DF7D3C /* misc.c */,
 				5A8167840EA11E3F00962CF2 /* src/jpegoptim.c */,
 			);
@@ -191,6 +203,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A1663981B529A6100DF7D3C /* jpegdest.c in Sources */,
+				5B1571012F0A000100000001 /* jpegsrc.c in Sources */,
+				5B1571022F0A000100000002 /* jpegmarker.c in Sources */,
+				5B1571032F0A000100000003 /* jpegmpf.c in Sources */,
+				5B1571042F0A000100000004 /* stripai.c in Sources */,
 				5A16639A1B529A8B00DF7D3C /* misc.c in Sources */,
 				5A8167B50EA11E3F00962CF2 /* src/jpegoptim.c in Sources */,
 			);
