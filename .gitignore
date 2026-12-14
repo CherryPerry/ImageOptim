@@ -83,6 +83,7 @@ jpegoptim/redhat/jpegoptim.spec
 jpegtran/build
 jpegtran/DerivedData
 jpegtran/jpegtran
+libjpeg/build
 libpng/*-optipng.diff
 libpng/*.3
 libpng/*.c

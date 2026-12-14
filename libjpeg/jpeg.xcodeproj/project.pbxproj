@@ -49,8 +49,13 @@
 		5A0D42101B4F37C8005A19B0 /* jcomapi.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A0D420F1B4F37C8005A19B0 /* jcomapi.c */; };
 		5A0D42121B4F37DC005A19B0 /* jmemnobs.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A0D42111B4F37DC005A19B0 /* jmemnobs.c */; };
 		5A0D42141B4F37EF005A19B0 /* jidctint.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A0D42131B4F37EF005A19B0 /* jidctint.c */; };
-		5A582E031B52EA11007F6FD5 /* dummy.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A582E021B52EA11007F6FD5 /* dummy.c */; };
 		5F4975D52ADB4E68005AF7D4 /* jcicc.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4975D42ADB4E68005AF7D4 /* jcicc.c */; };
+		5F4A00011B52EB11007F6FD5 /* jfdctfst.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A00111B52EB11007F6FD5 /* jfdctfst.c */; };
+		5F4A00021B52EB11007F6FD5 /* jidctfst.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A00121B52EB11007F6FD5 /* jidctfst.c */; };
+		5F4A00031B52EB11007F6FD5 /* jidctred.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A00131B52EB11007F6FD5 /* jidctred.c */; };
+		5F4A00041B52EB11007F6FD5 /* jquant1.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A00141B52EB11007F6FD5 /* jquant1.c */; };
+		5F4A00051B52EB11007F6FD5 /* jquant2.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A00151B52EB11007F6FD5 /* jquant2.c */; };
+		5F4A00061B52EB11007F6FD5 /* jdmerge.c in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A00161B52EB11007F6FD5 /* jdmerge.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -108,8 +113,13 @@
 		5A0D42131B4F37EF005A19B0 /* jidctint.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jidctint.c; path = src/jidctint.c; sourceTree = "<group>"; };
 		5A27B9E5139B08640095FC2F /* release.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = release.xcconfig; path = ../imageoptim/release.xcconfig; sourceTree = SOURCE_ROOT; };
 		5A27B9E6139B08640095FC2F /* debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../imageoptim/debug.xcconfig; sourceTree = SOURCE_ROOT; };
-		5A582E021B52EA11007F6FD5 /* dummy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dummy.c; sourceTree = "<group>"; };
 		5F4975D42ADB4E68005AF7D4 /* jcicc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = jcicc.c; path = src/jcicc.c; sourceTree = "<group>"; };
+		5F4A00111B52EB11007F6FD5 /* jfdctfst.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jfdctfst.c; path = src/jfdctfst.c; sourceTree = "<group>"; };
+		5F4A00121B52EB11007F6FD5 /* jidctfst.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jidctfst.c; path = src/jidctfst.c; sourceTree = "<group>"; };
+		5F4A00131B52EB11007F6FD5 /* jidctred.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jidctred.c; path = src/jidctred.c; sourceTree = "<group>"; };
+		5F4A00141B52EB11007F6FD5 /* jquant1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jquant1.c; path = src/jquant1.c; sourceTree = "<group>"; };
+		5F4A00151B52EB11007F6FD5 /* jquant2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jquant2.c; path = src/jquant2.c; sourceTree = "<group>"; };
+		5F4A00161B52EB11007F6FD5 /* jdmerge.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jdmerge.c; path = src/jdmerge.c; sourceTree = "<group>"; };
 		D2AAC0630554660B00DB518D /* libimageoptimjpeg.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libimageoptimjpeg.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -128,7 +138,6 @@
 			isa = PBXGroup;
 			children = (
 				5F4975D42ADB4E68005AF7D4 /* jcicc.c */,
-				5A582E021B52EA11007F6FD5 /* dummy.c */,
 				08FB7795FE84155DC02AAC07 /* Source */,
 				5A27B9E5139B08640095FC2F /* release.xcconfig */,
 				5A27B9E6139B08640095FC2F /* debug.xcconfig */,
@@ -274,7 +283,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5A582E031B52EA11007F6FD5 /* dummy.c in Sources */,
 				5A0D420E1B4F37B4005A19B0 /* jcapimin.c in Sources */,
 				5A0C77111B4F3CD100845D19 /* jcapistd.c in Sources */,
 				5A0D42001B4F36AC005A19B0 /* jccoefct.c in Sources */,
@@ -302,6 +310,7 @@
 				5A0D41F01B4F35BF005A19B0 /* jdhuff.c in Sources */,
 				5A0C77051B4F3BD500845D19 /* jdinput.c in Sources */,
 				5A0D42041B4F3728005A19B0 /* jdmainct.c in Sources */,
+				5F4A00061B52EB11007F6FD5 /* jdmerge.c in Sources */,
 				5A0D41F71B4F3629005A19B0 /* jdmarker.c in Sources */,
 				5A0D41F21B4F35E3005A19B0 /* jdmaster.c in Sources */,
 				5A0D42081B4F375C005A19B0 /* jdphuff.c in Sources */,
@@ -310,11 +319,16 @@
 				5A0C770F1B4F3C6D00845D19 /* jdtrans.c in Sources */,
 				5A0C770B1B4F3C1C00845D19 /* jerror.c in Sources */,
 				5A00EF121B4F399A00B5EBA7 /* jfdctflt.c in Sources */,
+				5F4A00011B52EB11007F6FD5 /* jfdctfst.c in Sources */,
 				5A00EF141B4F39BB00B5EBA7 /* jfdctint.c in Sources */,
 				5A00EF0A1B4F393C00B5EBA7 /* jidctflt.c in Sources */,
+				5F4A00021B52EB11007F6FD5 /* jidctfst.c in Sources */,
 				5A0D42141B4F37EF005A19B0 /* jidctint.c in Sources */,
+				5F4A00031B52EB11007F6FD5 /* jidctred.c in Sources */,
 				5A0D41F81B4F3629005A19B0 /* jmemmgr.c in Sources */,
 				5A0D42121B4F37DC005A19B0 /* jmemnobs.c in Sources */,
+				5F4A00041B52EB11007F6FD5 /* jquant1.c in Sources */,
+				5F4A00051B52EB11007F6FD5 /* jquant2.c in Sources */,
 				5A00EF061B4F384C00B5EBA7 /* jsimd_none.c in Sources */,
 				5A0D41F41B4F3600005A19B0 /* jutils.c in Sources */,
 				5F4975D52ADB4E68005AF7D4 /* jcicc.c in Sources */,
