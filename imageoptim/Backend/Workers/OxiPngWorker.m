@@ -20,7 +20,9 @@
 
 
 -(NSInteger)settingsIdentifier {
-    return 2*(optlevel*2 + strip);
+    // Level 6 swaps the main trial to Zopfli. Keep that bit in the cache key.
+    BOOL useZopfli = optlevel >= 6;
+    return 2 * (optlevel * 2 + strip) + (useZopfli ? 1 : 0);
 }
 
 -(BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
@@ -28,6 +30,12 @@
     NSMutableArray *args = [NSMutableArray arrayWithObjects: [NSString stringWithFormat:@"-o%d",(int)(optlevel ? optlevel : 6)],
                             @"-i0", @"-a",
                             @"--out",temp.path,@"--",file.path,nil];
+    // OxiPNG recommends --zopfli together with --fast. --fast restores the cheap
+    // filter search that level 6 otherwise turns off; --zopfli replaces --zc 12.
+    if (optlevel >= 6) {
+        [args insertObject:@"--fast" atIndex:0];
+        [args insertObject:@"--zopfli" atIndex:0];
+    }
     if (strip) {
         [args insertObject:@"--strip=safe" atIndex:0];
     }
