@@ -24,12 +24,12 @@ ImageOptim/
 │   └── ImageOptim.xcodeproj
 ├── advpng, gifsicle, guetzli, jpegoptim, jpegtran,
 │   libjpeg, libpng, oxipng, pngcrush, pngquant,
-│   svgo, svgcleaner, zopfli-png, zlib    # Vendored tools + Xcode/Make (or Rust/Node) builds
+│   svgo, svgcleaner, zlib    # Vendored tools + Xcode/Make (or Rust/Node) builds
 ├── scripts/                 # e.g. fetch-submodule
 └── docs/                    # Developer documentation (this file)
 ```
 
-Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle, zopfli fork, etc.).
+Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle, etc.).
 
 ## Xcode targets (entry points)
 
@@ -119,7 +119,6 @@ Workers for one file are mostly scheduled **in parallel** (`runLater`). Workers 
 | `PngCrushWorker` | `pngcrush` | |
 | `OxiPngWorker` | `oxipng` | Built from Rust in `oxipng/` |
 | `PngoutWorker` | `pngout` | Proprietary; not GPL |
-| `ZopfliWorker` | `zopflipng` | |
 | `AdvCompWorker` | `advpng` | Only if PNG metadata stripping is enabled |
 | `PngquantWorker` | `pngquant` | Lossy PNG; runs in `runFirst` when enabled |
 | `JpegoptimWorker` | `jpegoptim` | Uses MozJPEG via `libjpeg` submodule build |
@@ -137,14 +136,14 @@ All planning lives in **`imageoptim/Backend/Job.m`**, method `doEnqueueWorkersIn
 
 Rough rules:
 
-- **PNG:** Optional lossy `PngquantWorker` first; then enabled lossless tools (`PngCrush`, OxiPNG, PNGOUT, Zopfli, AdvPNG). `AdvPngLevel` and related prefs can disable slower tools at low levels (e.g. skip PNGOUT when Zopfli is on and level &lt; 4).
+- **PNG:** Optional lossy `PngquantWorker` first; then enabled lossless tools (`PngCrush`, OxiPNG, PNGOUT, AdvPNG). `AdvPngLevel` is the shared speed slider. OxiPNG clamps it to 2–6 and, at level 6, adds `--zopfli --fast`. At level &lt; 2 with OxiPNG enabled, PNGCrush is skipped.
 - **JPEG:** Optional `GuetzliWorker` (if enabled and quality threshold met), then `JpegoptimWorker`, `JpegtranWorker`.
 - **GIF:** `GifsicleWorker` (lossy variant or lossless; optional second pass with interlace at higher levels).
 - **SVG:** `SvgoWorker`, `SvgcleanerWorker` if enabled.
 
 If every tool is disabled for that type, the job fails with “All necessary tools have been disabled in Preferences”.
 
-Preference keys are string literals throughout `Job.m` and worker `init` methods (e.g. `OptiPngEnabled`, `ZopfliEnabled`, `LossyEnabled`, `PngMinQuality`, `RunConcurrentFiles`). Default registration is in `ImageOptimController` (`defaults.plist` + CPU-based tweaks).
+Preference keys are string literals throughout `Job.m` and worker `init` methods (e.g. `OptiPngEnabled`, `LossyEnabled`, `PngMinQuality`, `RunConcurrentFiles`). Default registration is in `ImageOptimController` (`defaults.plist` + CPU-based tweaks).
 
 ## Concurrency
 

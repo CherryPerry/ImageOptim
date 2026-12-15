@@ -1,9 +1,6 @@
 [submodule "gifsicle/gifsicle"]
 	path = gifsicle/orig
 	url = https://github.com/kohler/gifsicle.git
-[submodule "zopfli-png/zopfli"]
-	path = zopfli-png/zopfli
-	url = https://github.com/ImageOptim/zopfli.git
 [submodule "pngquant/src"]
 	path = pngquant/src
 	url = https://github.com/pornel/pngquant.git
