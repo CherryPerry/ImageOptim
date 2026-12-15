@@ -29,7 +29,7 @@ ImageOptim/
 └── docs/                    # Developer documentation (this file)
 ```
 
-Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, svgcleaner, gifsicle, etc.).
+Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, jpegli, jpegoptim, svgcleaner, gifsicle, etc.).
 
 ## Xcode targets (entry points)
 
@@ -118,13 +118,13 @@ Workers for one file are mostly scheduled **in parallel** (`runLater`). Workers 
 | `OxiPngWorker` | `oxipng` | Built from Rust in `oxipng/` |
 | `PngoutWorker` | `pngout` | Proprietary; not GPL |
 | `PngquantWorker` | `pngquant` | Lossy PNG; runs in `runFirst` when enabled |
-| `JpegoptimWorker` | `jpegoptim` | Uses MozJPEG via `libjpeg` submodule build |
+| `JpegoptimWorker` | `jpegoptim` | Uses Jpegli via the `libjpeg` submodule build |
 | `JpegtranWorker` | `jpegtran` | |
 | `GifsicleWorker` | `gifsicle` | Lossy quality from prefs when enabled |
 | `SvgoWorker` | `svgo.js` + Node | |
 | `SvgcleanerWorker` | `svgcleaner` | Rust tool in `svgcleaner/` |
 
-MozJPEG does not have its own worker; it is the JPEG backend linked into **jpegoptim** / **jpegtran** builds.
+Jpegli does not have its own worker. It is the JPEG codec linked into **jpegoptim** and **jpegtran**. XYB mode stays off, so the output is ordinary YCbCr JPEG.
 
 ### Worker selection (where to read logic)
 

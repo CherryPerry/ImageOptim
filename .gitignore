@@ -71,12 +71,15 @@ pngcrush/**
 !pngcrush/pngcrush.xcodeproj/**
 
 libjpeg/**
+!libjpeg/.gitignore
 !libjpeg/Makefile
+!libjpeg/build-jpegli.sh
+!libjpeg/dummy.c
 !libjpeg/jconfig.h
 !libjpeg/jconfigint.h
-!libjpeg/jversion.h
 !libjpeg/jpeg.xcodeproj/
 !libjpeg/jpeg.xcodeproj/**
+!libjpeg/jutils_compat.c
 !libjpeg/src/
 !libjpeg/src/**
 
