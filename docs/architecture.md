@@ -10,7 +10,7 @@ ImageOptim is a **Cocoa (AppKit) application** that optimizes images **in place*
 
 Supported inputs (detected by magic bytes in `File.m`): **PNG**, **JPEG**, **GIF**, **SVG**.
 
-Lossy recompression is optional (pngquant, Gifsicle quality, Jpegoptim/Guetzli quality, SVGO/svgcleaner lossy modes) and is controlled from Preferences.
+Lossy recompression is optional (pngquant, Gifsicle quality, Jpegoptim quality, SVGO/svgcleaner lossy modes) and is controlled from Preferences.
 
 ## Repository layout
 
@@ -22,14 +22,14 @@ ImageOptim/
 │   │   └── Tests/           # XCTest against Job + JobQueue
 │   ├── ImageOptimize/       # Share/Action extension (ImageOptimize.appex)
 │   └── ImageOptim.xcodeproj
-├── gifsicle, guetzli, jpegoptim, jpegtran,
+├── gifsicle, jpegoptim, jpegtran,
 │   libjpeg, libpng, oxipng, pngcrush, pngquant,
 │   svgo, svgcleaner, zlib    # Vendored tools + Xcode/Make (or Rust/Node) builds
 ├── scripts/                 # e.g. fetch-submodule
 └── docs/                    # Developer documentation (this file)
 ```
 
-Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, guetzli, svgcleaner, gifsicle, etc.).
+Third-party sources are pinned in [`.gitmodules`](../.gitmodules) (pngquant, oxipng, mozjpeg, jpegoptim, svgcleaner, gifsicle, etc.).
 
 ## Xcode targets (entry points)
 
@@ -108,9 +108,7 @@ Workers for one file are mostly scheduled **in parallel** (`runLater`). Workers 
 
 - **Base:** `Worker` extends `NSOperation`, holds a `Job*`, exposes `settingsIdentifier` (folded into the cache hash) and `makesNonOptimizingModifications` (lossy / metadata-changing).
 - **CLI tools:** `CommandWorker` — `taskForKey:bundleName:arguments:` resolves the executable via `NSBundle` auxiliary executables or resources in **Backend.framework**, then `launchTask` / `waitUntilTaskExit`.
-- **Exceptions:**
-  - `SvgoWorker` runs bundled `svgo.js` with **system Node** (`/usr/local/bin/node` or `/opt/homebrew/bin/node`), not an embedded interpreter.
-  - `GuetzliWorker` may use a serial GCD queue (heavy JPEG encoder).
+- **Exception:** `SvgoWorker` runs bundled `svgo.js` with **system Node** (`/usr/local/bin/node` or `/opt/homebrew/bin/node`), not an embedded interpreter.
 
 ### Worker ↔ bundled binary (representative)
 
@@ -122,7 +120,6 @@ Workers for one file are mostly scheduled **in parallel** (`runLater`). Workers 
 | `PngquantWorker` | `pngquant` | Lossy PNG; runs in `runFirst` when enabled |
 | `JpegoptimWorker` | `jpegoptim` | Uses MozJPEG via `libjpeg` submodule build |
 | `JpegtranWorker` | `jpegtran` | |
-| `GuetzliWorker` | `guetzli` | Optional lossy JPEG |
 | `GifsicleWorker` | `gifsicle` | Lossy quality from prefs when enabled |
 | `SvgoWorker` | `svgo.js` + Node | |
 | `SvgcleanerWorker` | `svgcleaner` | Rust tool in `svgcleaner/` |
@@ -131,12 +128,12 @@ MozJPEG does not have its own worker; it is the JPEG backend linked into **jpego
 
 ### Worker selection (where to read logic)
 
-All planning lives in **`imageoptim/Backend/Job.m`**, method `doEnqueueWorkersInCPUQueue:serialQueue:defaults:`.
+All planning lives in **`imageoptim/Backend/Job.m`**, method `doEnqueueWorkersInCPUQueue:defaults:`.
 
 Rough rules:
 
 - **PNG:** Optional lossy `PngquantWorker` first; then enabled lossless tools (`PngCrush`, OxiPNG, PNGOUT). `AdvPngLevel` is the shared speed slider. OxiPNG clamps it to 2–6 and, at level 6, adds `--zopfli --fast`. At level &lt; 2 with OxiPNG enabled, PNGCrush is skipped.
-- **JPEG:** Optional `GuetzliWorker` (if enabled and quality threshold met), then `JpegoptimWorker`, `JpegtranWorker`.
+- **JPEG:** `JpegoptimWorker`, `JpegtranWorker`. Jpegoptim recompresses only when lossy mode is on and the estimated quality is above the slider.
 - **GIF:** `GifsicleWorker` (lossy variant or lossless; optional second pass with interlace at higher levels).
 - **SVG:** `SvgoWorker`, `SvgcleanerWorker` if enabled.
 
@@ -152,7 +149,7 @@ Preference keys are string literals throughout `Job.m` and worker `init` methods
 - `RunConcurrentDirscans` — parallel directory walks.
 - `RunConcurrentFileops` — file I/O parallelism (default 2).
 
-`RunLowPriority` lowers QoS on CPU and file I/O queues. `Job` uses a private serial queue where tools need exclusive access (e.g. Guetzli).
+`RunLowPriority` lowers QoS on CPU and file I/O queues.
 
 ## Saving and revert
 

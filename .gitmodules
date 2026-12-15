@@ -10,9 +10,6 @@
 [submodule "jpegoptim/src"]
 	path = jpegoptim/src
 	url = https://github.com/tjko/jpegoptim.git
-[submodule "guetzli/guetzli"]
-	path = guetzli/guetzli
-	url = https://github.com/google/guetzli.git
 [submodule "svgcleaner/src"]
 	path = svgcleaner/src
 	url = https://github.com/RazrFalcon/svgcleaner.git

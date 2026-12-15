@@ -9,7 +9,7 @@ png.h: $(OPTIPNG_FILENAME)
 	tar xzf $(OPTIPNG_FILENAME) --strip-components=3 --exclude=Makefile optipng-$(VERSION)/third_party/libpng
 
 # OptiPNG's own pnglibconf strips setjmp, text, gamma, and most transforms.
-# pngcrush and guetzli call that API, so use libpng's full prebuilt config
+# pngcrush calls that API, so use libpng's full prebuilt config
 # from the same tarball. NEON/SSE still turn on from the compiler target.
 pnglibconf.h: $(OPTIPNG_FILENAME)
 	tar xzf $(OPTIPNG_FILENAME) -O optipng-$(VERSION)/third_party/libpng/scripts/pnglibconf.h.prebuilt > pnglibconf.h

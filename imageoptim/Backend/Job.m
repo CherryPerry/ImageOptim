@@ -15,7 +15,6 @@
 #import "Workers/GifsicleWorker.h"
 #import "Workers/SvgoWorker.h"
 #import "Workers/SvgcleanerWorker.h"
-#import "Workers/GuetzliWorker.h"
 #import <sys/xattr.h>
 #import "log.h"
 #include "ResultsDb.h"
@@ -484,11 +483,11 @@
     }
 }
 
-- (void)enqueueWorkersInCPUQueue:(nonnull NSOperationQueue *)queue fileIOQueue:(nonnull NSOperationQueue *)aFileIOQueue serialQueue:(dispatch_queue_t)serialQueue defaults:(nonnull NSUserDefaults *)defaults {
+- (void)enqueueWorkersInCPUQueue:(nonnull NSOperationQueue *)queue fileIOQueue:(nonnull NSOperationQueue *)aFileIOQueue defaults:(nonnull NSUserDefaults *)defaults {
     [self willChangeValueForKey:@"isBusy"];
     NSOperation *actualEnqueue = [NSBlockOperation blockOperationWithBlock:^{
         @synchronized(self) {
-            [self doEnqueueWorkersInCPUQueue:queue serialQueue:serialQueue defaults:defaults];
+            [self doEnqueueWorkersInCPUQueue:queue defaults:defaults];
         }
     }];
     @synchronized(self) {
@@ -524,7 +523,7 @@
 }
 #pragma GCC diagnostic pop
 
-- (void)doEnqueueWorkersInCPUQueue:(nonnull NSOperationQueue *)queue serialQueue:(dispatch_queue_t)serialQueue defaults:(nonnull NSUserDefaults *)defs {
+- (void)doEnqueueWorkersInCPUQueue:(nonnull NSOperationQueue *)queue defaults:(nonnull NSUserDefaults *)defs {
     [self setStatus:@"progress" order:3 text:NSLocalizedString(@"Inspecting file", @"tooltip")];
 
     NSError *err = nil;
@@ -598,10 +597,6 @@
         if (pngoutEnabled) [worker_list addObject:[[PngoutWorker alloc] initWithLevel:level defaults:defs file:self]];
         break;
     case FILETYPE_JPEG:
-        if (!lossyConverted && !hasBeenRunBefore && [defs boolForKey:@"GuetzliEnabled"] && [defs integerForKey:@"JpegOptimMaxQuality"] >= 80) {
-            [worker_list addObject:[[GuetzliWorker alloc] initWithDefaults:defs serialQueue:serialQueue file:self]];
-            lossyConverted = YES;
-        }
         if ([defs boolForKey:@"JpegOptimEnabled"]) [worker_list addObject:[[JpegoptimWorker alloc] initWithDefaults:defs file:self]];
         if ([defs boolForKey:@"JpegTranEnabled"]) [worker_list addObject:[[JpegtranWorker alloc] initWithDefaults:defs file:self]];
         break;
