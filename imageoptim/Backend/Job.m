@@ -6,7 +6,6 @@
 #import "TempFile.h"
 #import "ImageOptimController.h"
 #import "Workers/Save.h"
-#import "Workers/AdvCompWorker.h"
 #import "Workers/PngquantWorker.h"
 #import "Workers/PngoutWorker.h"
 #import "Workers/OxiPngWorker.h"
@@ -588,7 +587,6 @@
         BOOL pngcrushEnabled = [defs boolForKey:@"PngCrush2Enabled"];
         BOOL oxipngEnabled = [defs boolForKey:@"OptiPngEnabled"];
         BOOL pngoutEnabled = [defs boolForKey:@"PngOutEnabled"];
-        BOOL advpngEnabled = [defs boolForKey:@"AdvPngEnabled"];
         BOOL removePNGChunks = [defs boolForKey:@"PngOutRemoveChunks"];
 
         if (level < 2 && oxipngEnabled) {
@@ -598,9 +596,6 @@
         if (pngcrushEnabled) [worker_list addObject:[[PngCrushWorker alloc] initWithLevel:level defaults:defs file:self]];
         if (oxipngEnabled) [worker_list addObject:[[OxiPngWorker alloc] initWithLevel:level stripMetadata:removePNGChunks file:self]];
         if (pngoutEnabled) [worker_list addObject:[[PngoutWorker alloc] initWithLevel:level defaults:defs file:self]];
-        if (advpngEnabled && removePNGChunks) {
-            [worker_list addObject:[[AdvCompWorker alloc] initWithLevel:level file:self]];
-        }
         break;
     case FILETYPE_JPEG:
         if (!lossyConverted && !hasBeenRunBefore && [defs boolForKey:@"GuetzliEnabled"] && [defs integerForKey:@"JpegOptimMaxQuality"] >= 80) {

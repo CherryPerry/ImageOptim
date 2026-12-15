@@ -22,7 +22,7 @@ ImageOptim/
 │   │   └── Tests/           # XCTest against Job + JobQueue
 │   ├── ImageOptimize/       # Share/Action extension (ImageOptimize.appex)
 │   └── ImageOptim.xcodeproj
-├── advpng, gifsicle, guetzli, jpegoptim, jpegtran,
+├── gifsicle, guetzli, jpegoptim, jpegtran,
 │   libjpeg, libpng, oxipng, pngcrush, pngquant,
 │   svgo, svgcleaner, zlib    # Vendored tools + Xcode/Make (or Rust/Node) builds
 ├── scripts/                 # e.g. fetch-submodule
@@ -119,7 +119,6 @@ Workers for one file are mostly scheduled **in parallel** (`runLater`). Workers 
 | `PngCrushWorker` | `pngcrush` | |
 | `OxiPngWorker` | `oxipng` | Built from Rust in `oxipng/` |
 | `PngoutWorker` | `pngout` | Proprietary; not GPL |
-| `AdvCompWorker` | `advpng` | Only if PNG metadata stripping is enabled |
 | `PngquantWorker` | `pngquant` | Lossy PNG; runs in `runFirst` when enabled |
 | `JpegoptimWorker` | `jpegoptim` | Uses MozJPEG via `libjpeg` submodule build |
 | `JpegtranWorker` | `jpegtran` | |
@@ -136,7 +135,7 @@ All planning lives in **`imageoptim/Backend/Job.m`**, method `doEnqueueWorkersIn
 
 Rough rules:
 
-- **PNG:** Optional lossy `PngquantWorker` first; then enabled lossless tools (`PngCrush`, OxiPNG, PNGOUT, AdvPNG). `AdvPngLevel` is the shared speed slider. OxiPNG clamps it to 2–6 and, at level 6, adds `--zopfli --fast`. At level &lt; 2 with OxiPNG enabled, PNGCrush is skipped.
+- **PNG:** Optional lossy `PngquantWorker` first; then enabled lossless tools (`PngCrush`, OxiPNG, PNGOUT). `AdvPngLevel` is the shared speed slider. OxiPNG clamps it to 2–6 and, at level 6, adds `--zopfli --fast`. At level &lt; 2 with OxiPNG enabled, PNGCrush is skipped.
 - **JPEG:** Optional `GuetzliWorker` (if enabled and quality threshold met), then `JpegoptimWorker`, `JpegtranWorker`.
 - **GIF:** `GifsicleWorker` (lossy variant or lossless; optional second pass with interlace at higher levels).
 - **SVG:** `SvgoWorker`, `SvgcleanerWorker` if enabled.

@@ -69,7 +69,6 @@
                                   self.currentFile = f;
                                   NSUserDefaults *defaults = IOSharedPrefs();
                                   [defaults registerDefaults:@{
-                                      @"AdvPngEnabled" : @(YES),
                                       @"AdvPngLevel" : @(4),
                                       @"PngOutRemoveChunks" : @(YES),
                                       @"PreservePermissions" : @(NO),

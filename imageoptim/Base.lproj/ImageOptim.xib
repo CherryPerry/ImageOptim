@@ -541,12 +541,6 @@ CA
                                     <binding destination="562" name="value" keyPath="values.OptiPngEnabled" id="670"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="AdvPNG" id="661">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <binding destination="562" name="value" keyPath="values.AdvPngEnabled" id="677"/>
-                                </connections>
-                            </menuItem>
                             <menuItem title="PNGCrush" id="660">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>

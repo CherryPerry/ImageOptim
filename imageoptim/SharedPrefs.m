@@ -24,7 +24,7 @@ static void copyToDefs(const NSArray *__nonnull keys, const NSUserDefaults *__no
 void IOSharedPrefsCopy(NSUserDefaults *__nonnull defs) {
     // Whole dictionaryRepresentation is massive, so just copy interesting bits
     const NSArray *keys = @[
-        @"AdvPngEnabled", @"AdvPngLevel", @"GifsicleEnabled",
+        @"AdvPngLevel", @"GifsicleEnabled",
         @"JpegOptimEnabled", @"JpegTranEnabled", @"JpegTranStripAll",
         @"OptiPngEnabled",
         @"PngCrush2Enabled", @"PngOutEnabled",

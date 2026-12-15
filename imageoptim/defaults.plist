@@ -8,8 +8,6 @@
 	<integer>80</integer>
 	<key>PngMinQuality</key>
 	<integer>80</integer>
-	<key>AdvPngEnabled</key>
-	<true/>
 	<key>AdvPngLevel</key>
 	<real>4</real>
 	<key>JpegOptimEnabled</key>

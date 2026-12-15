@@ -43,13 +43,6 @@ target/
 # A directory ignore cannot be re-included, so each tree uses ** plus a whitelist.
 # Submodule checkouts (gitlinks) must stay un-ignored.
 
-# advancecomp sources unpacked in place
-advpng/**
-!advpng/Makefile
-!advpng/config.h
-!advpng/advpng.xcodeproj/
-!advpng/advpng.xcodeproj/**
-
 # upstream checkout is orig/; gifsicle/ is a build copy
 gifsicle/**
 !gifsicle/Makefile
